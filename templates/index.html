@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Akizzz VPN</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:#080808;
+  color:#f5f5f5;
+  overflow-x:hidden;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  position:relative;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,0.02) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(255,255,255,0.015) 0%, transparent 50%),
+    linear-gradient(180deg, #080808 0%, #0a0a0a 50%, #080808 100%);
+  z-index:0;
+}
+
+/* ===== GRID PATTERN ===== */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size:50px 50px;
+  opacity:0.3;
+  z-index:0;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{
+  0%{background-position:0 0;}
+  100%{background-position:50px 50px;}
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  position:relative;
+  z-index:2;
+  max-width:1500px;
+  margin:auto;
+  padding:80px 40px 60px;
+  flex:1;
+}
+
+/* ===== HEADER SECTION ===== */
+.header-section{
+  text-align:center;
+  margin-bottom:80px;
+  animation:fadeInDown 1s cubic-bezier(0.4,0,0.2,1);
+}
+@keyframes fadeInDown{
+  from{opacity:0;transform:translateY(-40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.logo-container{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:30px;
+  padding:20px;
+  background:rgba(255,255,255,0.03);
+  border:2px solid rgba(255,255,255,0.06);
+  border-radius:50%;
+  transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+  width:140px;
+  height:140px;
+  position:relative;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+.logo-container::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:50%;
+  background:linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+  opacity:0;
+  transition:opacity 0.5s;
+}
+.logo-container:hover::before{opacity:1;}
+.logo-container:hover{
+  border-color:rgba(255,255,255,0.12);
+  transform:translateY(-5px) scale(1.05);
+  box-shadow:0 20px 60px rgba(255,255,255,0.08);
+}
+.logo-img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+h2{
+  font-size:56px;
+  font-weight:700;
+  letter-spacing:-1px;
+  margin-bottom:16px;
+  color:#fff;
+  background:linear-gradient(135deg, #fff 0%, #888 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:fadeIn 1s 0.2s both;
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+.subtitle{
+  font-size:17px;
+  color:#777;
+  font-weight:400;
+  letter-spacing:1px;
+  animation:fadeIn 1s 0.4s both;
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+  animation:fadeInUp 1s 0.6s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@media(max-width:1400px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:800px){.grid{grid-template-columns:1fr;}}
+
+/* ===== CARD ===== */
+.card{
+  position:relative;
+  padding:32px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  backdrop-filter:blur(10px);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:16px;
+  padding:1px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:0;
+  transition:opacity 0.4s;
+  pointer-events:none;
+  z-index:0;
+}
+.card:hover::before{opacity:1;}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  border-color:rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.03);
+}
+
+/* ===== CARD HEADING ===== */
+.card h3{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:19px;
+  font-weight:600;
+  color:#fff;
+  margin-bottom:24px;
+  padding-bottom:16px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  letter-spacing:-0.3px;
+  position:relative;
+  z-index:1;
+}
+.card h3 i{
+  font-size:22px;
+  color:#aaa;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.card form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  position:relative;
+  z-index:1;
+}
+.card input[type="text"]{
+  padding:14px 18px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.02);
+  color:#fff;
+  font-size:15px;
+  font-family:inherit;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+  z-index:1;
+}
+.card input[type="text"]::placeholder{
+  color:#555;
+  font-weight:300;
+}
+.card input[type="text"]:focus{
+  outline:none;
+  border-color:rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.04);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.3);
+}
+
+.card button{
+  background:#fff;
+  border:none;
+  color:#000;
+  padding:14px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:15px;
+  font-family:inherit;
+  cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  position:relative;
+  overflow:hidden;
+  letter-spacing:0.3px;
+  z-index:1;
+}
+.card button::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  transform:translateX(-100%) skewX(-15deg);
+  transition:transform 0.6s;
+}
+.card button:hover::before{
+  transform:translateX(100%) skewX(-15deg);
+}
+.card button:hover{
+  background:#f5f5f5;
+  transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(255,255,255,0.2);
+}
+.card button:active{
+  transform:translateY(-1px);
+}
+
+/* ===== DATA DISPLAY ===== */
+.card p{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  color:#888;
+  font-size:15px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  transition:all 0.3s;
+}
+.card p:last-of-type{border-bottom:none;}
+.card p:hover{
+  color:#aaa;
+  padding-left:4px;
+}
+.card p span{
+  color:#fff;
+  font-weight:600;
+  letter-spacing:-0.3px;
+}
+
+/* ===== PROGRESS ===== */
+.progress-container{
+  background:rgba(255,255,255,0.03);
+  border-radius:8px;
+  height:7px;
+  margin-top:10px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.05);
+}
+.progress-bar{
+  height:100%;
+  background:linear-gradient(90deg, #fff 0%, #ccc 100%);
+  border-radius:8px;
+  transition:width 0.6s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+  overflow:hidden;
+}
+.progress-bar::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation:shimmer 2s infinite;
+}
+@keyframes shimmer{
+  0%{transform:translateX(-100%);}
+  100%{transform:translateX(100%);}
+}
+
+/* ===== STATUS TEXT ===== */
+.ping-result{
+  margin-top:14px;
+  font-size:14px;
+  color:#999;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:500;
+  animation:fadeIn 0.5s;
+}
+
+/* ===== INFO BOX ===== */
+.info-box{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:10px;
+  padding:14px 18px;
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.info-box:hover{
+  background:rgba(255,255,255,0.04);
+  border-color:rgba(255,255,255,0.08);
+  transform:translateX(4px);
+}
+.info-box i{
+  color:#aaa;
+  font-size:17px;
+}
+.info-box .info-label{
+  color:#888;
+  font-size:14px;
+  flex:1;
+  font-weight:400;
+}
+.info-box .info-value{
+  color:#fff;
+  font-weight:600;
+  font-size:15px;
+  letter-spacing:-0.3px;
+}
+
+/* ===== SAFEGUARD BUBBLE ===== */
+.safeguard-bubble{
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  text-align:center;
+  padding:36px 32px;
+  background:rgba(255,255,255,0.02);
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+  overflow:hidden;
+}
+.safeguard-bubble::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center, rgba(255,255,255,0.05), transparent);
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.safeguard-bubble:hover::before{opacity:1;}
+.safeguard-bubble:hover{
+  border-color:rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.04);
+  transform:scale(1.02);
+}
+.safeguard-bubble i{
+  font-size:48px;
+  color:#fff;
+  margin-bottom:16px;
+  opacity:0.9;
+  display:inline-block;
+  animation:pulse 3s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+.safeguard-bubble span{
+  display:block;
+  font-weight:500;
+  color:#f5f5f5;
+  font-size:16px;
+  line-height:1.6;
+  letter-spacing:0.3px;
+}
+
+/* ===== STATUS INDICATOR ===== */
+.status-indicator{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  font-size:13px;
+  font-weight:600;
+  color:#fff;
+  letter-spacing:0.3px;
+}
+.status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 10px rgba(255,255,255,0.6);
+  animation:statusPulse 2s ease-in-out infinite;
+}
+@keyframes statusPulse{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:0.5;transform:scale(0.9);}
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  text-align:center;
+  padding:50px 20px;
+  font-size:14px;
+  color:#555;
+  border-top:1px solid rgba(255,255,255,0.04);
+  margin-top:80px;
+  font-weight:400;
+  letter-spacing:0.5px;
+}
+
+/* ===== LOADING ANIMATION ===== */
+.loading{
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .container{padding:60px 20px 40px;}
+  h2{font-size:42px;}
+  .logo-container{width:110px;height:110px;}
+  .logo-img{width:70px;height:70px;}
+  .grid{gap:20px;}
+  .card{padding:24px;}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <div class="logo-container">
+        <img src="https://i.postimg.cc/fyW4mkjz/Gemini-Generated-Image-sa6qfnsa6qfnsa6q.png" alt="Akizzz VPN Logo" class="logo-img">
+      </div>
+      <h2>Akizzz VPN</h2>
+      <p class="subtitle">ADVANCED TRAFFIC MONITORING</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><i class="fas fa-user"></i>User Access</h3>
+        <form id="user-form" action="/usage" method="POST">
+          <input type="text" name="user_input" placeholder="Enter username" required />
+          <button type="submit"><i class="fas fa-arrow-right"></i>Check Usage</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-server"></i>Server Metrics</h3>
+        <p>CPU <span id="cpu-usage">25%</span></p>
+        <div class="progress-container"><div class="progress-bar" id="cpu-progress" style="width:25%;"></div></div>
+        <p>Memory <span id="memory-usage">25%</span></p>
+        <div class="progress-container"><div class="progress-bar" id="memory-progress" style="width:25%;"></div></div>
+        <p>Disk <span id="disk-usage">25%</span></p>
+        <div class="progress-container"><div class="progress-bar" id="disk-progress" style="width:25%;"></div></div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-signal"></i>Connectivity</h3>
+        <button id="ping-button"><i class="fas fa-broadcast-tower"></i>Run Ping Test</button>
+        <div class="ping-result" id="ping-result"><i class="fas fa-circle-notch"></i>Ready</div>
+        
+        <div class="info-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <span class="info-label">Location</span>
+          <span class="info-value" id="server-location">--</span>
+        </div>
+        
+        <div class="info-box">
+          <i class="fas fa-heartbeat"></i>
+          <span class="info-label">Status</span>
+          <span class="status-indicator">
+            <span class="status-dot"></span>
+            <span id="server-status">Online</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-exchange-alt"></i>Network Traffic</h3>
+        
+        <div class="info-box">
+          <i class="fas fa-download"></i>
+          <span class="info-label">Download</span>
+          <span class="info-value" id="download-traffic">10 Mbps</span>
+        </div>
+        
+        <div class="info-box">
+          <i class="fas fa-upload"></i>
+          <span class="info-label">Upload</span>
+          <span class="info-value" id="upload-traffic">2 Mbps</span>
+        </div>
+        
+        <div class="info-box">
+          <i class="fas fa-clock"></i>
+          <span class="info-label">Uptime</span>
+          <span class="info-value" id="uptime">99.98%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-cloud"></i>Infrastructure</h3>
+        <div class="info-box">
+          <i class="fas fa-server"></i>
+          <span class="info-label">Provider</span>
+          <span class="info-value" id="cloud-provider">Detecting...</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-shield-alt"></i>Security</h3>
+        <div class="safeguard-bubble">
+          <i class="fas fa-lock"></i>
+          <span>Advanced Firewall<br>& DDoS Protection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2025 Akizzz VPN. All rights reserved.</p>
+    </div>
+  </div>
+
+  <script>
+    // Ping logic
+    document.getElementById("ping-button").addEventListener("click", async () => {
+      const start = Date.now();
+      const result = document.getElementById("ping-result");
+      result.innerHTML = '<i class="fas fa-spinner loading"></i> Pinging...';
+
+      try {
+        await fetch("/ping");
+        const latency = Date.now() - start;
+        result.innerHTML = `<i class="fas fa-check-circle"></i> ${latency}ms`;
+      } catch {
+        result.innerHTML = '<i class="fas fa-times-circle"></i> Failed';
+      }
+    });
+
+    // Server data updates
+    setInterval(async () => {
+      try {
+        const res = await fetch("/server-status");
+        const data = await res.json();
+        document.getElementById("cpu-usage").textContent = `${data.cpu}%`;
+        document.getElementById("memory-usage").textContent = `${data.ram}%`;
+        document.getElementById("disk-usage").textContent = `${data.disk}%`;
+
+        document.getElementById("cpu-progress").style.width = `${data.cpu}%`;
+        document.getElementById("memory-progress").style.width = `${data.ram}%`;
+        document.getElementById("disk-progress").style.width = `${data.disk}%`;
+      } catch (e) {
+        console.error("Status fetch failed");
+      }
+    }, 2000);
+
+    // Fetch server location
+    (async () => {
+      try {
+        const res = await fetch("/server-location");
+        const loc = await res.json();
+        document.getElementById("server-location").textContent = `${loc.city}, ${loc.country}`;
+      } catch {
+        document.getElementById("server-location").textContent = "Unavailable";
+      }
+    })();
+
+    // Fetch cloud provider name
+    (async () => {
+      try {
+        const res = await fetch("/cloud-provider");
+        const data = await res.json();
+        document.getElementById("cloud-provider").textContent = data.provider || "Unknown";
+      } catch {
+        document.getElementById("cloud-provider").textContent = "Unavailable";
+      }
+    })();
+
+    // Live Mbps (Download/Upload)
+    async function refreshNet() {
+      try {
+        const r = await fetch("/net-live");
+        const data = await r.json();
+        if (data && data.total) {
+          document.getElementById("download-traffic").textContent = data.total.rx_mbps.toFixed(2) + " Mbps";
+          document.getElementById("upload-traffic").textContent = data.total.tx_mbps.toFixed(2) + " Mbps";
+        }
+      } catch (e) {
+        // Ignore transient errors
+      }
+    }
+    refreshNet();
+    setInterval(refreshNet, 2000);
+  </script>
+</body>
+</html>

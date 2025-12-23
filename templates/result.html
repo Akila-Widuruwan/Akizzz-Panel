@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Akizzz VPN • Usage Details</title>
+
+<!-- Icons + Charts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:#080808;
+  color:#f5f5f5;
+  overflow-x:hidden;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,0.02) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(255,255,255,0.015) 0%, transparent 50%),
+    linear-gradient(180deg, #080808 0%, #0a0a0a 50%, #080808 100%);
+  z-index:0;
+}
+
+/* ===== GRID PATTERN ===== */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size:50px 50px;
+  opacity:0.3;
+  z-index:0;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{
+  0%{background-position:0 0;}
+  100%{background-position:50px 50px;}
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  position:relative;
+  z-index:2;
+  max-width:1500px;
+  margin:auto;
+  padding:40px 40px 60px;
+  flex:1;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:50px;
+  padding:24px 32px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:16px;
+  backdrop-filter:blur(10px);
+  animation:fadeInDown 0.8s cubic-bezier(0.4,0,0.2,1);
+  transition:all 0.3s;
+}
+@keyframes fadeInDown{
+  from{opacity:0;transform:translateY(-30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.topbar:hover{
+  background:rgba(255,255,255,0.03);
+  border-color:rgba(255,255,255,0.08);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:-0.5px;
+  color:#fff;
+}
+.brand-logo{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,255,255,0.1);
+}
+
+.actions{display:flex;gap:12px;}
+.btn{
+  background:#fff;
+  color:#000;
+  border:none;
+  border-radius:10px;
+  padding:12px 20px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  font-family:inherit;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  letter-spacing:0.3px;
+}
+.btn.outline{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#fff;
+}
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(255,255,255,0.15);
+}
+.btn.outline:hover{
+  background:rgba(255,255,255,0.06);
+  border-color:rgba(255,255,255,0.12);
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+  animation:fadeInUp 1s 0.3s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@media(max-width:1400px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:800px){.grid{grid-template-columns:1fr;}}
+
+/* ===== CARD ===== */
+.card{
+  position:relative;
+  padding:32px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  backdrop-filter:blur(10px);
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:16px;
+  padding:1px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.card:hover::before{opacity:1;}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  border-color:rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.03);
+}
+.card>*{position:relative;z-index:1;}
+
+/* ===== HEADINGS ===== */
+.card h3{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:19px;
+  font-weight:600;
+  color:#fff;
+  margin-bottom:24px;
+  padding-bottom:16px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  letter-spacing:-0.3px;
+}
+.card h3 i{
+  font-size:22px;
+  color:#aaa;
+  transition:transform 0.3s;
+}
+.card:hover h3 i{
+  transform:scale(1.1) rotate(5deg);
+}
+
+/* ===== PROFILE SECTION ===== */
+.profile-section{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:18px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;
+  margin-bottom:24px;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.profile-section:hover{
+  background:rgba(255,255,255,0.04);
+  border-color:rgba(255,255,255,0.08);
+  transform:translateX(4px);
+}
+
+.profile-avatar{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  overflow:hidden;
+  border:none;
+  flex-shrink:0;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+}
+.profile-avatar::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:50%;
+  background:linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.profile-avatar:hover::before{opacity:1;}
+.profile-avatar:hover{
+  border-color:transparent;
+  transform:scale(1.08) rotate(5deg);
+}
+
+.avatar-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.avatar-placeholder{
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.04);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#777;
+  font-size:30px;
+}
+
+.profile-info{
+  flex:1;
+  min-width:0;
+}
+
+.profile-name{
+  font-size:20px;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:6px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  letter-spacing:-0.5px;
+}
+
+.profile-username{
+  font-size:15px;
+  color:#888;
+  font-weight:400;
+  letter-spacing:0.3px;
+}
+
+/* ===== METRICS ===== */
+.metric{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:10px;
+  padding:14px 18px;
+  margin:12px 0;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.metric:hover{
+  background:rgba(255,255,255,0.04);
+  border-color:rgba(255,255,255,0.08);
+  transform:translateX(4px);
+}
+.metric .label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:500;
+  color:#888;
+  font-size:15px;
+}
+.metric .label i{
+  color:#aaa;
+  font-size:18px;
+}
+
+.badge{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:7px 14px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  color:#fff;
+  white-space:nowrap;
+  letter-spacing:0.3px;
+}
+
+/* ===== TOGGLE ===== */
+.toggle{
+  width:52px;
+  height:26px;
+  background:rgba(255,255,255,0.08);
+  border-radius:999px;
+  position:relative;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  border:1px solid rgba(255,255,255,0.1);
+}
+.toggle::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#888;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  box-shadow:0 2px 6px rgba(0,0,0,0.3);
+}
+.toggle.active{
+  background:#fff;
+  border-color:#fff;
+}
+.toggle.active::after{
+  left:29px;
+  background:#000;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-container{
+  background:rgba(255,255,255,0.03);
+  border-radius:8px;
+  height:7px;
+  overflow:hidden;
+  margin-top:12px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+.progress-bar{
+  height:100%;
+  background:linear-gradient(90deg, #fff 0%, #ccc 100%);
+  border-radius:8px;
+  transition:width 0.6s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+  overflow:hidden;
+}
+.progress-bar::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation:shimmer 2s infinite;
+}
+@keyframes shimmer{
+  0%{transform:translateX(-100%);}
+  100%{transform:translateX(100%);}
+}
+
+/* ===== CHARTS ===== */
+.chart{width:100%;height:260px;}
+.chart.small{height:220px;}
+
+/* ===== STATUS COLORS ===== */
+.ok{color:#bbb;} 
+.warn{color:#ddd;} 
+.danger{color:#fff;}
+
+/* ===== MUTED TEXT ===== */
+.muted{
+  opacity:0.6;
+  font-size:13px;
+  color:#888;
+  margin-top:14px;
+  font-weight:400;
+  letter-spacing:0.3px;
+}
+.muted code{
+  background:rgba(255,255,255,0.04);
+  padding:3px 8px;
+  border-radius:6px;
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.08);
+  font-size:12px;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  text-align:center;
+  padding:50px 20px;
+  font-size:14px;
+  color:#555;
+  border-top:1px solid rgba(255,255,255,0.04);
+  margin-top:80px;
+  font-weight:400;
+  letter-spacing:0.5px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .topbar{flex-direction:column;align-items:flex-start;padding:20px 24px;}
+  .brand{font-size:22px;}
+  .actions{width:100%;justify-content:flex-start;}
+  .container{padding:30px 20px 40px;}
+  .grid{gap:20px;}
+  .card{padding:24px;}
+  .profile-avatar{width:80px;height:80px;}
+  .profile-name{font-size:18px;}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <img src="https://i.postimg.cc/fyW4mkjz/Gemini-Generated-Image-sa6qfnsa6qfnsa6q.png" alt="Akizzz VPN Logo" class="brand-logo">
+        Akizzz VPN
+      </div>
+      <div class="actions">
+        <a class="btn outline" href="/"><i class="fa-solid fa-arrow-left"></i>Back</a>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+      <!-- User Overview -->
+      <div class="card">
+        <h3><i class="fa-solid fa-id-badge"></i>User Overview</h3>
+        
+        <!-- Profile Section -->
+        <div class="profile-section">
+          <div class="profile-avatar">
+            <img src="https://i.postimg.cc/pdnchD29/moody-anime-profile-picture-sad-vector.jpg" alt="{{ email }}" class="avatar-img">
+          </div>
+          <div class="profile-info">
+            <div class="profile-name">{{ email }}</div>
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="label"><i class="fa-solid fa-shield-heart"></i> Config Status</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="status-text" class="badge">—</span>
+            <div id="config-toggle" class="toggle"></div>
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="label"><i class="fa-solid fa-calendar-xmark"></i> Expiry</div>
+          <div class="badge" id="expiry-badge">{{ expiry_date }}</div>
+        </div>
+
+        <div class="muted">Use <code>update-status</code> to toggle configuration.</div>
+      </div>
+
+      <!-- Usage (numbers + progress) -->
+      <div class="card">
+        <h3><i class="fa-solid fa-gauge-high"></i>Usage Statistics</h3>
+
+        <div class="metric">
+          <div class="label"><i class="fa-solid fa-upload"></i> Uploaded</div>
+          <div class="badge">{{ up }}</div>
+        </div>
+        <div class="progress-container"><div id="uploaded-bar" class="progress-bar"></div></div>
+
+        <div class="metric">
+          <div class="label"><i class="fa-solid fa-download"></i> Downloaded</div>
+          <div class="badge">{{ down }}</div>
+        </div>
+        <div class="progress-container"><div id="downloaded-bar" class="progress-bar"></div></div>
+
+        <div class="metric">
+          <div class="label"><i class="fa-solid fa-hard-drive"></i> Total Limit</div>
+          <div class="badge">{{ total }}</div>
+        </div>
+        <div class="progress-container"><div id="limit-bar" class="progress-bar"></div></div>
+      </div>
+
+      <!-- Expiry Gauge (days left) -->
+      <div class="card">
+        <h3><i class="fa-regular fa-clock"></i>Days to Expiry</h3>
+        <div id="expiry-gauge" class="chart small"></div>
+        <div class="muted" id="expiry-desc">—</div>
+      </div>
+
+      <!-- Summary Chart (Upload/Download vs Remaining) -->
+      <div class="card">
+        <h3><i class="fa-solid fa-chart-line"></i>Summary Overview</h3>
+        <div id="summary-chart" class="chart"></div>
+        <div class="muted">Real-time analysis of uploaded & downloaded data vs remaining quota.</div>
+      </div>
+
+      <!-- Breakdown Donut -->
+      <div class="card">
+        <h3><i class="fa-solid fa-chart-pie"></i>Usage Breakdown</h3>
+        <div id="breakdown" class="chart small"></div>
+      </div>
+
+      <!-- Quick Info -->
+      <div class="card">
+        <h3><i class="fa-solid fa-circle-info"></i>Quick Info</h3>
+        <div class="metric">
+          <div class="label"><i class="fa-solid fa-signal"></i> Total Used</div>
+          <div class="badge" id="total-used-badge">—</div>
+        </div>
+        <div class="metric">
+          <div class="label"><i class="fa-solid fa-box-archive"></i> Remaining</div>
+          <div class="badge" id="remaining-badge">—</div>
+        </div>
+        <div class="metric">
+          <div class="label"><i class="fa-solid fa-percent"></i> Utilization</div>
+          <div class="badge" id="utilization-badge">—</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">© 2025 Akizzz VPN. All rights reserved.</div>
+  </div>
+
+  <script>
+    // ===== Helpers to parse human-readable sizes from Flask (e.g., "4.2 GB") =====
+    function parseNum(str){ if (!str) return 0; const m=String(str).match(/[\d.]+/); return m?parseFloat(m[0]):0; }
+    function unit(str){ if (!str) return ""; const m=String(str).match(/[a-zA-Z]+/g); return m?m.join(""):""; }
+    function toMB(value, u){
+      const U = (u||"").toUpperCase();
+      if (U.includes("TB")) return value*1024*1024;
+      if (U.includes("GB")) return value*1024;
+      if (U.includes("MB")) return value;
+      if (U.includes("KB")) return value/1024;
+      return value;
+    }
+
+    // ===== Read values from Jinja =====
+    const upStr = "{{ up }}";
+    const downStr = "{{ down }}";
+    const totalStr = "{{ total }}";
+    const userStatus = ("{{ user_status }}".trim().toLowerCase() === "enabled");
+    const expiryStr = "{{ expiry_date }}";
+
+    // Convert to MB for math
+    let upMB   = toMB(parseNum(upStr), unit(upStr));
+    let downMB = toMB(parseNum(downStr), unit(downStr));
+    let totalMB= toMB(parseNum(totalStr), unit(totalStr));
+    let usedMB = upMB + downMB;
+    let remainingMB = Math.max(totalMB - usedMB, 0);
+    let utilization = totalMB>0 ? (usedMB/totalMB*100) : 0;
+
+    // ===== Update quick badges =====
+    const fmt = (mb) => {
+      if (mb >= 1024*1024) return (mb/1024/1024).toFixed(2)+" TB";
+      if (mb >= 1024) return (mb/1024).toFixed(2)+" GB";
+      return mb.toFixed(2)+" MB";
+    };
+    document.getElementById("total-used-badge").textContent = fmt(usedMB);
+    document.getElementById("remaining-badge").textContent  = fmt(remainingMB);
+    document.getElementById("utilization-badge").textContent = utilization.toFixed(1)+"%";
+
+    // ===== Progress bars =====
+    function setBar(id, valueMB, maxMB){
+      const el = document.getElementById(id);
+      if (!el || maxMB<=0) return;
+      const p = Math.max(0, Math.min(100, valueMB/maxMB*100));
+      el.style.width = p + "%";
+    }
+    setTimeout(()=> {
+      setBar("uploaded-bar", upMB, totalMB);
+      setBar("downloaded-bar", downMB, totalMB);
+      setBar("limit-bar", usedMB, totalMB);
+    }, 300);
+
+    // ===== Toggle handling =====
+    const toggle = document.getElementById("config-toggle");
+    const statusText = document.getElementById("status-text");
+    function applyStatusUI(enabled){
+      statusText.textContent = enabled ? "Enabled" : "Disabled";
+      toggle.classList.toggle("active", enabled);
+    }
+    applyStatusUI(userStatus);
+
+    toggle.addEventListener("click", () => {
+      const next = !toggle.classList.contains("active");
+      applyStatusUI(next);
+      fetch("/update-status", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ status: next })
+      }).catch(()=>{});
+    });
+
+    // ===== Expiry gauge =====
+    function daysUntil(dateStr){
+      const d = new Date(dateStr.replace(" ", "T")+"Z");
+      if (isNaN(d.getTime())) return null;
+      const now = new Date();
+      return Math.ceil((d.getTime()-now.getTime())/(1000*60*60*24));
+    }
+    const dLeft = daysUntil(expiryStr);
+    const expiryDesc = document.getElementById("expiry-desc");
+    if (dLeft===null){
+      expiryDesc.innerHTML = '<span class="ok">♾️ Unlimited</span>';
+    } else if (dLeft < 0){
+      expiryDesc.innerHTML = `<span class="danger"><i class="fa-solid fa-circle-exclamation"></i> Expired ${Math.abs(dLeft)} day(s) ago</span>`;
+    } else {
+      expiryDesc.innerHTML = `<span class="${dLeft<=3?'danger': dLeft<=7?'warn':'ok'}"><i class="fa-solid fa-hourglass-half"></i> ${dLeft} day(s) remaining</span>`;
+    }
+
+    // ===== Charts (ApexCharts) =====
+    const summaryOptions = {
+      chart: { type: 'line', height: 260, foreColor:'#999', toolbar: { show: false }, background:'transparent' },
+      stroke: { width: [0, 0, 3], curve:'smooth' },
+      series: [
+        { name:'Uploaded',  type:'column', data:[upMB] },
+        { name:'Downloaded',type:'column', data:[downMB] },
+        { name:'Remaining', type:'line',   data:[Math.max(remainingMB,0)] },
+      ],
+      colors: ['#777','#aaa','#fff'],
+      xaxis: { categories: ['Current'], labels:{style:{colors:'#777'}} },
+      yaxis: { labels:{ style:{colors:'#777'}, formatter:(v)=> v>=1024? (v/1024).toFixed(1)+' GB' : v.toFixed(0)+' MB' }},
+      plotOptions: { bar:{ columnWidth:'50%', borderRadius:8 } },
+      dataLabels: { enabled:false },
+      tooltip: { theme:'dark', shared:true, y:{ formatter:(v)=> v>=1024? (v/1024).toFixed(2)+' GB' : v.toFixed(2)+' MB' }},
+      grid: { borderColor: 'rgba(255,255,255,0.05)', strokeDashArray:4 },
+      legend:{ position:'top', labels:{colors:'#999'} }
+    };
+    new ApexCharts(document.querySelector("#summary-chart"), summaryOptions).render();
+
+    const breakdownOptions = {
+      chart: { type:'donut', height:220, foreColor:'#999', toolbar: { show: false } },
+      series: [ upMB, downMB ],
+      labels: ['Upload','Download'],
+      colors: ['#777','#fff'],
+      dataLabels: { enabled:true, formatter:(v)=> v.toFixed(1)+'%', style:{ colors:['#fff'] }},
+      legend:{ position:'bottom', labels:{colors:'#999'} },
+      tooltip:{ theme:'dark', y:{ formatter:(v)=> v>=1024? (v/1024).toFixed(2)+' GB' : v.toFixed(2)+' MB' }},
+      stroke:{ width:2, colors:['#080808'] },
+      plotOptions:{ pie:{ donut:{ size:'65%', labels:{ show:true, total:{show:true, label:'Total', color:'#999', formatter:()=> fmt(usedMB)}}}}}
+    };
+    new ApexCharts(document.querySelector("#breakdown"), breakdownOptions).render();
+
+    let pct = 100;
+    if (dLeft!==null){
+      const clamp = (x,min,max)=> Math.max(min, Math.min(max, x));
+      pct = clamp( (1 - (dLeft/30))*100 , 0, 100);
+    }
+    const gaugeOptions = {
+      chart: { type:'radialBar', height:220, foreColor:'#999', toolbar: { show: false } },
+      series: [ pct ],
+      labels: ['Expiry Status'],
+      colors: ['#fff'],
+      plotOptions:{ radialBar:{ hollow:{ size:'60%', background:'transparent' }, track:{ background:'rgba(255,255,255,0.05)' }, dataLabels:{ name:{ fontSize:'14px', color:'#777', offsetY:20 }, value:{ fontSize:'32px', color:'#fff', fontWeight:600, offsetY:-10, formatter:(v)=> v.toFixed(0)+'%' }}}},
+    };
+    new ApexCharts(document.querySelector("#expiry-gauge"), gaugeOptions).render();
+  </script>
+</body>
+</html>
