@@ -5,7 +5,7 @@
 > 
 > Please respect the licensing terms when using this project.
 
-<img width="1093" height="729" alt="Akizzz-Panel Dashboard" src="https://github.com/user-attachments/assets/edc6506c-1d7c-4e95-b993-2ea9a59230e8" />
+<img width="1093" height="729" alt="Akizzz-Panel Dashboard" src="https://i.postimg.cc/ZY6566Xg/akizzusage-duckdns-org-5000-usage-(1).png" />
 
 # Akizzz-Panel
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
